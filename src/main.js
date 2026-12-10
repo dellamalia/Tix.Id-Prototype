@@ -509,7 +509,7 @@ root.addEventListener('click', (e) => {
       break;
 
     case 'quick-demo-login':
-      store.loginSuccess('81517136956', 'Kalina Putri Ardiyanti');
+      store.loginSuccess('8123456789', 'Kalina Putri Ardiyanti');
       break;
 
     case 'toggle-reg-agree':
@@ -522,7 +522,7 @@ root.addEventListener('click', (e) => {
       store.setState({
         route: {
           name: 'register',
-          params: { name: 'Kalina Putri Ardiyanti', phone: '81517136956', agreed: true },
+          params: { name: 'Kalina Putri Ardiyanti', phone: '8123456789', agreed: true },
         },
       });
       break;
@@ -531,7 +531,7 @@ root.addEventListener('click', (e) => {
       store.setState({
         pendingRegister: {
           name: s.route.params.name || 'Kalina Putri Ardiyanti',
-          phone: s.route.params.phone || '81517136956',
+          phone: s.route.params.phone || '8123456789',
         },
       });
       store.navigate('create_password');
