@@ -2,7 +2,7 @@ import { ICONS } from '../components/icons.js';
 import { renderPageHeader } from '../components/ui.js';
 
 export function renderLoginScreen(state) {
-  const phoneVal = state.route.params.phone ?? '81517136956';
+  const phoneVal = state.route.params.phone ?? '8123456789';
   const passVal = state.route.params.password ?? 'tixid2026';
   const showPass = !!state.route.params.showPass;
   const canSubmit = phoneVal.trim().length >= 8 && passVal.trim().length >= 4;
@@ -14,7 +14,7 @@ export function renderLoginScreen(state) {
         <label class="tix-field-label" for="loginPhone">NOMOR TELEPON</label>
         <div class="tix-underline-input">
           <span class="phone-prefix">+62</span>
-          <input id="loginPhone" type="tel" placeholder="81517136956" value="${phoneVal}" />
+          <input id="loginPhone" type="tel" placeholder="8123456789" value="${phoneVal}" />
         </div>
       </div>
 
@@ -47,11 +47,7 @@ export function renderLoginScreen(state) {
         Daftar Sekarang
       </button>
 
-      <!-- Subtle helper buttons for instant demo or guest browsing -->
       <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
-        <button data-action="quick-demo-login" style="font-size:12.5px;color:var(--tix-blue);font-weight:600;text-align:center;padding:4px">
-          ⚡ Masuk cepat sebagai Kalina Putri Ardiyanti (Demo)
-        </button>
         <button data-action="tab" data-to="home" style="font-size:12px;color:var(--text-secondary);font-weight:500;text-align:center;padding:2px">
           Lewati dulu, lihat film tanpa login →
         </button>
