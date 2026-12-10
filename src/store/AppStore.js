@@ -32,7 +32,7 @@ export function createInitialState() {
     isLoggedIn: false,
     user: {
       name: 'Kalina Putri Ardiyanti',
-      phone: '81517136956',
+      phone: '8123456789',
       email: 'kalina.putri@mahasiswa.ac.id',
       vipCoins: 2400,
     },
