@@ -1,0 +1,8 @@
+{
+  "name": "TIX ID Prototype",
+  "short_name": "TIX ID",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#01172F",
+  "theme_color": "#1E2B4D"
+}
