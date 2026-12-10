@@ -102,13 +102,13 @@ button {
    ========================================================================== */
 
 .desktop-stage {
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
   gap: 24px;
-  padding: 16px;
+  padding: 14px;
   background: radial-gradient(circle at 20% 20%, #F4F7FB 0%, #E2E8F0 100%);
 }
 
@@ -462,10 +462,20 @@ button {
   }
 }
 
-/* Real Mobile Phone Screens (<= 440px): full-bleed native feel */
+/* Real Mobile Phone Screens (<= 440px): locked strictly to dynamic viewport (100dvh) so toolbar never overflows */
 @media (max-width: 440px) {
+  html, body, #root {
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
   .desktop-stage {
+    min-height: 100dvh;
+    height: 100dvh;
+    max-height: 100dvh;
     padding: 0;
+    overflow: hidden;
     background: var(--bg-white);
   }
   .demo-sidebar {
@@ -490,9 +500,13 @@ button {
     border-radius: 0;
   }
   .ios-status-bar {
-    height: 10px;
-    padding: 0;
-    visibility: hidden;
+    display: none;
+  }
+  .ios-home-indicator {
+    height: env(safe-area-inset-bottom, 0px);
+  }
+  .ios-home-indicator span {
+    display: none;
   }
 }
 
