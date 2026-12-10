@@ -189,6 +189,9 @@ function renderDemoSidebar(state) {
       </div>
 
       <div class="demo-group">
+        <button class="demo-btn" data-action="toggle-fullscreen" style="text-align:center">
+          ⛶ Mode Layar Penuh (Sembunyikan Toolbar)
+        </button>
         <button class="demo-btn danger" data-action="reset-demo">↺ Reset Semua Data Demo</button>
       </div>
     </aside>
@@ -787,6 +790,16 @@ root.addEventListener('click', (e) => {
           ? 'Simulasi Timeout API Bioskop AKTIF'
           : 'Simulasi Timeout API Bioskop NONAKTIF'
       );
+      break;
+
+    case 'toggle-fullscreen':
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {
+          store.showToast('Tekan F11 / Ctrl+Cmd+F untuk layar penuh');
+        });
+      } else {
+        document.exitFullscreen?.();
+      }
       break;
 
     case 'reset-demo':
